@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './home-v2.css';
+import { Page, Readings, PinnedPhoto, DONATE_URL, MICROBIT_PINS } from './Layout';
 
 import mark from '../mainLogo.svg';
 import { quotes } from '../home-components/quotes';
@@ -18,7 +18,6 @@ import fish from '../home-components/FISH.png';
 import cornell from '../home-components/CORNELL.webp';
 import rev from '../home-components/REV.png';
 
-const DONATE_URL = 'https://www.zeffy.com/en-US/donation-form/support-environmental-education';
 const FOUNDED = new Date('2024-04-19T00:00:00');
 
 /* One accent per project, each taken from a patch on the logo. */
@@ -52,34 +51,6 @@ const PARTNERS = [
   { image: fish, name: 'Friends of the Issaquah Salmon Hatchery', link: 'https://issaquahfish.org' },
 ];
 
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  return (
-    <header className="hv2-nav">
-      <div className="hv2-wrap hv2-nav-row">
-        <Link to="/" className="hv2-wordmark" onClick={close}>chameleon</Link>
-        <button
-          type="button"
-          className="hv2-menu-btn"
-          aria-expanded={open}
-          aria-controls="hv2-links"
-          onClick={() => setOpen(v => !v)}
-        >
-          {open ? 'close' : 'menu'}
-        </button>
-        <nav id="hv2-links" className={`hv2-links${open ? ' is-open' : ''}`} aria-label="Main">
-          <Link to="/about" onClick={close}>about</Link>
-          <a href="#build" onClick={close}>projects</a>
-          <Link to="/chapters" onClick={close}>chapters</Link>
-          <a href="#join" onClick={close}>workshops</a>
-          <a className="hv2-btn hv2-btn-solid" href={DONATE_URL} target="_blank" rel="noreferrer">give</a>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
 function Lightbox({ index, onClose, onStep }) {
   useEffect(() => {
     const onKey = (e) => {
@@ -111,10 +82,7 @@ export default function HomeV2() {
   const step = (d) => setLightbox(i => (i + d + allPhotos.length) % allPhotos.length);
 
   return (
-    <div className="hv2">
-      <Nav />
-
-      <main>
+    <Page>
         <section className="hv2-hero">
           <div className="hv2-wrap hv2-hero-top">
             <img className="hv2-supermark" src={mark} alt="" aria-hidden="true" />
@@ -130,29 +98,24 @@ export default function HomeV2() {
             </div>
           </div>
 
-          <figure className="hv2-wrap hv2-figure">
-            <div className="hv2-shot">
-              <img src={heroPhoto} alt="A micro:bit standing in a terracotta pot of soil on a classroom desk, its LEDs lit, plugged into a laptop" />
-              <span className="hv2-pin" style={{ left: '69.5%', top: '42.5%' }} aria-hidden="true">1</span>
-              <span className="hv2-pin" style={{ left: '62%', top: '48%' }} aria-hidden="true">2</span>
-              <span className="hv2-pin" style={{ left: '62.5%', top: '22%' }} aria-hidden="true">3</span>
-            </div>
-            <figcaption>
-              <ol className="hv2-legend">
-                <li><b>1</b>micro:bit. The LED grid shows the reading.</li>
-                <li><b>2</b>Sensor in the soil, electronics above it.</li>
-                <li><b>3</b>USB from the classroom laptop for power and code.</li>
-              </ol>
-            </figcaption>
-          </figure>
+          <div className="hv2-wrap">
+            <PinnedPhoto
+              src={heroPhoto}
+              alt="A micro:bit standing in a terracotta pot of soil on a classroom desk, its LEDs lit, plugged into a laptop"
+              pins={MICROBIT_PINS}
+            />
+          </div>
         </section>
 
-        <section className="hv2-wrap hv2-reads" aria-label="Chameleon in numbers">
-          <div><b>2,000+</b><span className="hv2-mono">kids reached</span></div>
-          <div><b>5</b><span className="hv2-mono">projects made</span></div>
-          <div><b>{daysActive.toLocaleString('en-US')}</b><span className="hv2-mono">days active</span></div>
-          <div><b>$20k</b><span className="hv2-mono">raised</span></div>
-        </section>
+        <Readings
+          label="Chameleon in numbers"
+          items={[
+            ['2,000+', 'kids reached'],
+            ['5', 'projects made'],
+            [daysActive.toLocaleString('en-US'), 'days active'],
+            ['$20k', 'raised'],
+          ]}
+        />
 
         <section className="hv2-wrap hv2-story">
           <div>
@@ -244,44 +207,9 @@ export default function HomeV2() {
             ))}
           </div>
         </section>
-      </main>
-
-      <footer className="hv2-footer">
-        <div className="hv2-wrap hv2-footer-grid">
-          <div>
-            <span className="hv2-footer-word">chameleon</span>
-            <span className="hv2-footer-tag">a breath of fresh air</span>
-          </div>
-          <div>
-            <span className="hv2-mono">contact</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=1811+211th+Ave+SE,+Sammamish,+WA+98075-9260" target="_blank" rel="noopener noreferrer">
-              1811 211th Ave SE<br />Sammamish, WA 98075-9260
-            </a>
-            <a href="mailto:info@chameleoncamps.org">info@chameleoncamps.org</a>
-            <a href="tel:+14252954118">425.295.4118</a>
-          </div>
-          <div>
-            <span className="hv2-mono">follow</span>
-            <a href="https://www.instagram.com/chameleoncamps/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.linkedin.com/company/chameleon-camps" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <div>
-            <span className="hv2-mono">land acknowledgement</span>
-            <p>
-              Chameleon acknowledges that we are on the Indigenous Land of Coast Salish peoples who
-              have reserved treaty rights to this land, specifically the Snoqualmie Indian Tribe.
-            </p>
-          </div>
-        </div>
-        <div className="hv2-wrap hv2-credits hv2-mono">
-          <span>Ayush Agarwal · Andrew Wang · Kruthik Ankam</span>
-          <span>© 2026 Chameleon Camps · 501(c)(3) nonprofit · EIN 99-3456787</span>
-        </div>
-      </footer>
-
       {lightbox !== null && (
         <Lightbox index={lightbox} onClose={() => setLightbox(null)} onStep={step} />
       )}
-    </div>
+    </Page>
   );
 }

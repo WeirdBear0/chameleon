@@ -7,7 +7,7 @@ import styles from './farmbeat.module.css'
 import microbit1 from './farmbeat-pics/microbit-1.jpg'
 import farmbeat1 from './farmbeat-pics/farmbeats-1.jpg'
 
-const SIMPLE_CODE = `reading = 0
+export const SIMPLE_CODE = `reading = 0
 
 def on_forever():
     global reading
@@ -18,7 +18,7 @@ def on_forever():
 
 basic.forever(on_forever)`
 
-const ADVANCED_CODE = `import datalogger
+export const ADVANCED_CODE = `import datalogger
 
 # Constants for reading sensor and battery saving
 led.enable(True)

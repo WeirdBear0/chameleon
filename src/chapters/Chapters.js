@@ -8,7 +8,7 @@ import './chapters.css';
 
 const WORLD_GEO = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
-const CHAPTERS = [
+export const CHAPTERS = [
   // ── Washington, USA ──
   {
     name: 'Issaquah High School',
@@ -109,7 +109,7 @@ const CHAPTERS = [
   },
 ];
 
-const REGION_GROUPS = [
+export const REGION_GROUPS = [
   {
     label: 'Washington, USA', abbr: 'WA',
     coordinates: [-120.5, 47.5],
@@ -147,7 +147,7 @@ const REGION_GROUPS = [
   },
 ];
 
-const BOARD = [
+export const BOARD = [
   { name: 'Ayush',   grade: 12, photo: require('./leads images/ayush.png') },
   { name: 'Andrew',  grade: 12, photo: require('./leads images/andrew.png') },
   { name: 'Kruthik', grade: 12, photo: require('./leads images/kruthik.png') },

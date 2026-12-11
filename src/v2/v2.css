@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap');
 
-/* Home v2. One paper ground, ink, Chameleon green, and one accent per project
-   taken from a patch on the logo. Everything is scoped under .hv2 so no other
-   page is affected. */
+/* Chameleon v2. One paper ground, ink, Chameleon green, and one accent per project
+   taken from a patch on the logo. Everything is scoped under .hv2 so the old
+   pages are not affected. */
 .hv2 {
   --paper: #f5f0e8;
   --card: #fffdf8;
@@ -59,6 +59,14 @@
 .hv2-links .hv2-btn { padding: 10px 18px; }
 .hv2-menu-btn { display: none; font: 500 13px var(--mono); background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; color: var(--ink); cursor: pointer; }
 
+.hv2-links a[aria-current='page'] { border-bottom-color: var(--ink); }
+.hv2-nav-projects { display: flex; align-items: center; gap: 20px; padding-left: 24px; border-left: 1px solid var(--line); }
+.hv2-nav-projects a { display: inline-flex; align-items: center; gap: 7px; }
+.hv2-nav-projects i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.hv2-nav-projects [data-project='farmbeat'] i { background: var(--farmbeat); }
+.hv2-nav-projects [data-project='windmill'] i { background: var(--windmill); }
+.hv2-nav-projects [data-project='hackathon'] i { background: var(--hackathon); }
+
 /* hero */
 .hv2-hero { padding-bottom: clamp(36px, 6vw, 72px); overflow: hidden; }
 .hv2-hero-top { position: relative; padding-top: clamp(56px, 9vw, 120px); padding-bottom: clamp(32px, 5vw, 56px); }
@@ -73,7 +81,7 @@
 .hv2-lede { font-size: clamp(17px, 1.7vw, 20px); max-width: 34em; margin-top: 26px !important; color: var(--mute); }
 .hv2-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-.hv2-figure { margin-top: 0; margin-bottom: 0; }
+.hv2-figure { margin: 0; }
 .hv2-shot { position: relative; border-radius: var(--radius); overflow: hidden; }
 .hv2-shot img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
 .hv2-pin {
@@ -85,7 +93,7 @@
 .hv2-legend b { font: 500 13px var(--mono); color: var(--ink); margin-right: 8px; }
 
 /* readings */
-.hv2-reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hv2-reads { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
 .hv2-reads > div { border-top: 1px solid var(--ink); padding: 18px 16px 0 0; }
 .hv2-reads b { display: block; font: 400 clamp(32px, 4.6vw, 56px)/1.05 var(--display); font-variant-numeric: tabular-nums; }
 .hv2-reads .hv2-mono { display: block; margin-top: 6px; }
@@ -105,7 +113,7 @@
 .hv2-project[data-project='windmill'] { --accent: var(--windmill); }
 .hv2-project[data-project='hackathon'] { --accent: var(--hackathon); }
 .hv2-project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-.hv2-tag { color: var(--accent); margin-top: 16px; }
+.hv2-tag { color: var(--accent, var(--green-ink)); margin-top: 16px; }
 .hv2-project h3 { font-size: clamp(28px, 3vw, 36px); margin-top: 4px; }
 .hv2-project p { color: var(--mute); margin-top: 8px; font-size: 15px; }
 .hv2-project-reads { display: flex; gap: 28px; margin-top: 16px; }
@@ -155,16 +163,20 @@
   .hv2-partner-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hv2-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .hv2-menu-btn { display: block; }
   .hv2-links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--ink); flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px max(20px, 4vw) 22px; font-size: 18px; }
   .hv2-links.is-open { display: flex; }
   .hv2-links .hv2-btn { margin-top: 8px; }
+  .hv2-nav-projects { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line); width: 100%; }
+}
+@media (max-width: 700px) {
   .hv2-supermark { width: 86%; right: -6%; transform: translateY(-52%); }
   .hv2-hero-top { padding-top: 96px; }
   .hv2-shot img { aspect-ratio: 4 / 3; object-position: 70% 50%; }
   .hv2-legend, .hv2-story { grid-template-columns: 1fr; }
   .hv2-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .hv2-reads > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .hv2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hv2-footer-grid { grid-template-columns: 1fr; }
   .hv2-lightbox img { max-width: calc(100vw - 40px); }

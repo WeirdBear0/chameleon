@@ -1,0 +1,125 @@
+/* Inner pages of the v2 design. Shared tokens and the nav live in v2.css. */
+
+/* each project page takes its accent from the logo patch */
+.hv2 { --accent: var(--green-ink); }
+.hv2[data-project='farmbeat'], .hv2 [data-project='farmbeat'] { --accent: var(--farmbeat); }
+.hv2[data-project='windmill'], .hv2 [data-project='windmill'] { --accent: var(--windmill); }
+.hv2[data-project='hackathon'], .hv2 [data-project='hackathon'] { --accent: var(--hackathon); }
+
+/* title block */
+.hv2-page-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(32px, 5vw, 56px); }
+.hv2-page-head .hv2-tag { margin-top: 0; }
+.hv2 .hv2-page-head h1 { font-size: clamp(44px, 7vw, 88px); color: var(--accent); margin-top: 10px; }
+.hv2-page-head .hv2-lede { max-width: 40em; }
+
+.hv2-block { padding-top: clamp(40px, 6vw, 72px); }
+.hv2 main > .hv2-block:last-child, .hv2 main > :last-child { padding-bottom: clamp(64px, 9vw, 120px); }
+.hv2-block > h2 { margin-bottom: 24px; }
+.hv2-block a:not(.hv2-btn):not(.hv2-more) { color: var(--green-ink); text-underline-offset: 3px; }
+.hv2-nowrap { white-space: nowrap; }
+.hv2-photo { width: 100%; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; }
+.hv2-photo-wide { aspect-ratio: 16 / 8; }
+.hv2-para { margin-top: 14px !important; color: var(--mute); max-width: 36em; }
+
+.hv2-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 88px); align-items: start; }
+.hv2-two-center { align-items: center; }
+
+.hv2-list { list-style: none; margin: 16px 0 0; padding: 0; max-width: 40em; }
+.hv2-list li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--mute); }
+.hv2-feature { border-top: 3px solid var(--accent); padding-top: 16px; }
+.hv2-feature .hv2-tag { margin: 0 0 4px; }
+.hv2-feature .hv2-more { color: var(--accent) !important; }
+
+/* timeline */
+.hv2-timeline { list-style: none; margin: 0; padding: 0; }
+.hv2-timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.hv2-timeline li:first-child { border-top-color: var(--ink); }
+.hv2-timeline .hv2-mono { color: var(--green-ink); padding-top: 3px; }
+.hv2-after { margin-top: 20px !important; color: var(--mute); }
+
+/* chapters */
+.hv2-map { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.hv2-map-land { fill: var(--line); stroke: var(--card); stroke-width: .5; }
+.hv2-map-dot { fill: var(--green-ink); stroke: var(--card); stroke-width: 2; cursor: default; transition: r .15s; }
+.hv2-map-count { fill: var(--card); font: 500 11px var(--mono); pointer-events: none; }
+.hv2-map-label { fill: var(--ink); font: 500 12px var(--mono); pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+.hv2-map-note { margin-top: 10px !important; }
+
+.hv2-schools { list-style: none; margin: 0; padding: 0; }
+.hv2-schools > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
+.hv2-schools > li:first-child { border-top-color: var(--ink); }
+.hv2-school-name h3 { font-size: 22px; text-transform: none; }
+.hv2-school-name .hv2-mono { display: block; margin-top: 4px; }
+.hv2-directors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.hv2-director { display: flex; gap: 12px; align-items: center; }
+.hv2-director img, .hv2-initials { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.hv2-initials { display: grid; place-items: center; background: var(--line); font: 500 14px var(--mono); }
+.hv2-director div { display: flex; flex-direction: column; }
+.hv2-director b { font-weight: 600; }
+.hv2-director-likes { font-size: 14px; color: var(--mute); }
+
+.hv2-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.hv2-board > div { display: flex; flex-direction: column; }
+.hv2-board img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); margin-bottom: 10px; }
+.hv2-board b { font: 400 20px/1.2 var(--display); }
+
+.hv2-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; border-top: 1px solid var(--ink); padding-top: clamp(28px, 4vw, 44px); }
+.hv2-cta p { margin-top: 10px; color: var(--mute); max-width: 34em; }
+
+/* long instructions */
+.hv2-prose { max-width: 800px; }
+.hv2-prose h2 { font-size: clamp(22px, 2.6vw, 28px); margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+.hv2-prose h2:first-of-type { margin-top: 12px; border-top-color: var(--ink); }
+.hv2-prose > p, .hv2-prose ol { margin-top: 14px; }
+.hv2-prose ol { padding-left: 1.6em; }
+.hv2-prose li { margin-top: 8px; padding-left: 4px; }
+.hv2-prose li::marker { font: 500 13px var(--mono); color: var(--accent); }
+.hv2-prose a { overflow-wrap: anywhere; }
+.hv2-note { font-size: 14.5px; color: var(--mute); }
+.hv2-code { margin: 16px 0 0; padding: 18px 20px; background: var(--ink); color: #efe9dc; border-radius: var(--radius); font: 400 13px/1.6 var(--mono); overflow-x: auto; max-width: 100%; tab-size: 2; }
+.hv2-code code { font: inherit; white-space: pre; }
+
+/* numbered build steps */
+.hv2-steps { list-style: none; margin: 0; padding: 0; }
+.hv2-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(24px, 4vw, 56px); align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+.hv2-step:first-child { border-top-color: var(--ink); }
+.hv2-step-text { grid-template-columns: minmax(0, 1fr); }
+.hv2-step img { width: 100%; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; background: var(--card); }
+.hv2-step .hv2-tag { margin: 0; display: block; }
+.hv2-step p { margin-top: 8px; font-size: 17px; max-width: 34em; overflow-wrap: anywhere; }
+.hv2-callout { border-top: 3px solid var(--accent); padding-top: 18px; }
+.hv2-callout h2 { font-size: clamp(24px, 3vw, 32px); }
+.hv2-callout p { margin-top: 12px; color: var(--mute); max-width: 44em; }
+
+/* hackathon */
+.hv2-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 24px 0 0; }
+.hv2-facts > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.hv2-facts dt { color: var(--accent); }
+.hv2-facts dd { margin: 2px 0 0; font: 400 22px/1.25 var(--display); }
+.hv2-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hv2-photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+
+/* rsvp form */
+.hv2-form { max-width: 520px; display: grid; gap: 20px; }
+.hv2-field { display: grid; gap: 6px; }
+.hv2-field label { font-weight: 600; font-size: 14.5px; }
+.hv2-field input { font: 400 16px var(--body); padding: 12px 14px; border: 1px solid var(--mute); border-radius: var(--radius); background: var(--card); color: var(--ink); width: 100%; }
+.hv2-field input:focus-visible { outline: 2px solid var(--green-ink); outline-offset: 1px; }
+.hv2-field input[aria-invalid='true'] { border-color: #a3271b; }
+.hv2-error { color: #a3271b; font-size: 14px; }
+.hv2-check { display: flex; gap: 10px; align-items: flex-start; }
+.hv2-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green-ink); flex: none; }
+.hv2-form button.hv2-btn { justify-self: start; cursor: pointer; font-family: var(--body); }
+.hv2-form button.hv2-btn:disabled { opacity: .55; cursor: default; }
+
+@media (max-width: 900px) {
+  .hv2-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hv2-schools > li { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hv2-two, .hv2-step, .hv2-facts { grid-template-columns: 1fr; }
+  .hv2-directors { grid-template-columns: 1fr; }
+  .hv2-board, .hv2-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hv2-timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .hv2-map-mark { transform: scale(1.7); }
+}

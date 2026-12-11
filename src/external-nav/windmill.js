@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import styles from './windmill.module.css';
 
 // List of images and step blurbs
-const steps = [
+export const steps = [
   { img: require('./windmill-pics/pic1.png'), blurb: 'Gather all your windmill parts.' },
   { img: require('./windmill-pics/IMG_0271.jpg'), blurb: 'Assemble triangular blade holders as shown in the picture. Make sure all slits for blade attachment are facing the same direction.' },
   {
@@ -29,7 +29,7 @@ const steps = [
   { img: require('./windmill-pics/IMG_0292.jpg'), blurb: 'Next, move the motor wire that is plugged into the blue port to the yellow port labeled 0.' },
 ];
 
-const arduinoCode = `// Pin definitions
+export const arduinoCode = `// Pin definitions
 const int motorSensePin = 0;  // GPIO0 / A0 for motor voltage sensing
 const int ledPin = 4;         // LED connected to GPIO4
 // Threshold voltage (0 - 4095 for ESP32 ADC)
