@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import './App.css';
 
 import Home from './Home';
+import HomeV2 from './home-v2/HomeV2';
 import Farmbeat from './external-nav/farmbeat';
 import Windmill from './external-nav/windmill';
 import Hackathon from './external-nav/hackathon';
@@ -15,7 +16,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-          <Route path="/" element={<Home />}></Route>
+          {/* Home redesign. To go back to the old home page, change HomeV2 to Home on the next line. */}
+          <Route path="/" element={<HomeV2 />}></Route>
           <Route path="farmbeat" element={<Farmbeat />} />
           <Route path="windmill" element={<Windmill />} />
           <Route path="hackathon" element={<Hackathon />} />
